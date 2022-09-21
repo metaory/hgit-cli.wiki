@@ -4,61 +4,60 @@
 
 
   ```yaml
-  config_version: 0.42.0
-  trunk_branch_name: flight
-  sleep_between_commands: 3000
-  graph_git_log_limit: 40
-  bug_tracker_path: https://app.clickup.com/t/14288054/{taskId}
-  workflows:
-    flight__branch_pattern: flight/{description}
-    flight:
+config_version: 0.45.0
+graph_git_log_limit: 40
+issue_tracker_path: https://metaory.atlassian.net/browse/{taskId}
+sleep_between_commands: 1000
+workflows:
+  bugfix:
+    branch: '{branchType}/{taskId}-{description}'
+    steps:
       - git fetch origin
       - git checkout master
       - git merge origin/master
-      - confirm git fetch --all
-      - git checkout -b {branchName}
-      - git status
-      - confirm git push --set-upstream origin {branchName}
-      - list logs
-    feature__branch_pattern: '{branchType}/{taskId}-{description}'
-    feature:
-      - git fetch origin
-      - git checkout master
-      - git merge origin/master
-      - confirm git fetch origin
       - autocomplete checkout flight
       - git checkout -b {branchName}
       - git status
       - confirm git push --set-upstream origin {branchName}
       - list logs
-    bugfix__branch_pattern: '{branchType}/{taskId}-{description}'
-    bugfix:
+  feature:
+    branch: '{branchType}/{taskId}-{description}'
+    steps:
       - git fetch origin
       - git checkout master
       - git merge origin/master
-      - confirm git fetch origin
       - autocomplete checkout flight
       - git checkout -b {branchName}
       - git status
       - confirm git push --set-upstream origin {branchName}
       - list logs
-    other__branch_pattern: '{branchType}/{taskId}-{description}'
-    other:
+  flight:
+    branch: flight/{description}
+    steps:
       - git fetch origin
       - git checkout master
       - git merge origin/master
-      - confirm git fetch origin
-      - autocomplete checkout flight
       - git checkout -b {branchName}
       - git status
       - confirm git push --set-upstream origin {branchName}
       - list logs
-    hotfix__branch_pattern: '{branchType}/{taskId}-{description}'
-    hotfix:
+  hotfix:
+    branch: '{branchType}/{taskId}-{description}'
+    steps:
       - git fetch origin
       - git checkout master
       - git merge origin/master
-      - confirm git fetch --all
+      - git checkout -b {branchName}
+      - git status
+      - confirm git push --set-upstream origin {branchName}
+      - list logs
+  other:
+    branch: '{branchType}/{taskId}-{description}'
+    steps:
+      - git fetch origin
+      - git checkout master
+      - git merge origin/master
+      - autocomplete checkout flight
       - git checkout -b {branchName}
       - git status
       - confirm git push --set-upstream origin {branchName}
