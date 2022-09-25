@@ -4,64 +4,41 @@
 
 
   ```yaml
-config_version: 0.45.0
-graph_git_log_limit: 40
-issue_tracker_path: https://metaory.atlassian.net/browse/{taskId}
-sleep_between_commands: 1000
-workflows:
-  bugfix:
-    branch: '{branchType}/{taskId}-{description}'
-    steps:
-      - git fetch origin
-      - git checkout master
-      - git merge origin/master
-      - autocomplete checkout flight
-      - git checkout -b {branchName}
-      - git status
-      - confirm git push --set-upstream origin {branchName}
-      - list logs
-  feature:
-    branch: '{branchType}/{taskId}-{description}'
-    steps:
-      - git fetch origin
-      - git checkout master
-      - git merge origin/master
-      - autocomplete checkout flight
-      - git checkout -b {branchName}
-      - git status
-      - confirm git push --set-upstream origin {branchName}
-      - list logs
-  flight:
-    branch: flight/{description}
-    steps:
-      - git fetch origin
-      - git checkout master
-      - git merge origin/master
-      - git checkout -b {branchName}
-      - git status
-      - confirm git push --set-upstream origin {branchName}
-      - list logs
-  hotfix:
-    branch: '{branchType}/{taskId}-{description}'
-    steps:
-      - git fetch origin
-      - git checkout master
-      - git merge origin/master
-      - git checkout -b {branchName}
-      - git status
-      - confirm git push --set-upstream origin {branchName}
-      - list logs
-  other:
-    branch: '{branchType}/{taskId}-{description}'
-    steps:
-      - git fetch origin
-      - git checkout master
-      - git merge origin/master
-      - autocomplete checkout flight
-      - git checkout -b {branchName}
-      - git status
-      - confirm git push --set-upstream origin {branchName}
-      - list logs
+  config_version: 0.47.0
+  graph_git_log_limit: 40
+  issue_tracker: jira
+  issue_tracker_tenant: metaory
+  sleep_between_commands: 1000
+  workflows:
+    foo:
+      description: example placeholder
+      pattern: '{branchType}/{taskId}-{description}'
+      steps:
+        - git fetch origin
+        - git checkout master
+        - git merge origin/master
+        - git checkout -b {branchName}
+        - git status
+        - confirm git push --set-upstream origin {branchName}
+        - list logs
+    bar:
+      description: example placeholder
+      branch: xorg/{description}
+      steps:
+        - git fetch origin
+        - git checkout master
+        - git merge origin/master
+        - autocomplete checkout xorg
+        - git checkout -b {branchName}
+        - git status
+        - confirm git push --set-upstream origin {branchName}
+        - list logs
+    xorg:
+      description: example placeholder
+      steps:
+        - echo hello word
+        - echo goodbye cruel world
+        - confirm echo goodbye
   ```
 </details>
 
